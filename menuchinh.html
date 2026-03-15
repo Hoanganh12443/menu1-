@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N.Q.K.D MOD - CHỌN NỀN TẢNG</title>
+    <style>
+        :root {
+            --bg-body: #05070a;
+            --card-bg: #12161d;
+            --ios-theme: #00f2fe;
+            --adr-theme: #3ddc84;
+            --v2-color: #00ff88;
+            --v3-color: #fce303;
+            --v4-color: #ff0055;
+            --v5-color: #a020f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* TRANG CHỦ CHỌN NỀN TẢNG */
+        .main-header { text-align: center; padding: 60px 10px; }
+        .main-logo {
+            font-size: 3.5rem; font-weight: 900;
+            background: linear-gradient(to right, #ff0055, #00ff88, #a020f0);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .platform-selection { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+        .p-card {
+            width: 280px; padding: 50px 20px; background: var(--card-bg);
+            border: 2px solid #30363d; border-radius: 25px; text-align: center;
+            cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .p-card:hover { transform: scale(1.05); border-color: white; }
+        .p-icon { font-size: 4.5rem; margin-bottom: 15px; }
+        .p-name { font-size: 1.8rem; font-weight: bold; text-transform: uppercase; }
+
+        /* GIAO DIỆN BẢNG GIÁ (MODAL) */
+        .modal-view {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-body); z-index: 1000; overflow-y: auto; padding: 20px;
+        }
+
+        .btn-back {
+            position: fixed; top: 20px; right: 20px; background: #ff0055;
+            color: white; border: none; padding: 12px 25px; border-radius: 10px;
+            font-weight: bold; cursor: pointer; z-index: 1001; text-transform: uppercase;
+        }
+
+        .price-title {
+            text-align: center; font-size: 3rem; font-weight: 900;
+            margin: 80px 0 10px 0; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        .price-sub { text-align: center; color: #8b949e; margin-bottom: 50px; text-transform: uppercase; font-size: 0.9rem; }
+
+        .grid-container {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 25px; max-width: 1200px; margin: 0 auto; padding-bottom: 80px;
+        }
+
+        /* CARD CHI TIẾT GÓI */
+        .item-card {
+            background: var(--card-bg); border: 2px solid #21262d; border-radius: 20px;
+            width: 260px; padding: 35px 25px; text-align: center; position: relative;
+            transition: 0.3s;
+        }
+        .item-card:hover { transform: translateY(-10px); }
+
+        .tag {
+            position: absolute; top: 15px; right: 15px; font-size: 10px;
+            background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 5px; color: #8b949e;
+        }
+
+        .item-name { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; }
+        .item-price { font-size: 2.2rem; font-weight: 800; margin: 20px 0; color: #fce303; }
+        .item-price span { font-size: 14px; color: #8b949e; font-weight: normal; }
+
+        .item-list { list-style: none; padding: 0; text-align: left; margin: 25px 0; min-height: 160px; }
+        .item-list li { padding: 8px 0; font-size: 14px; border-bottom: 1px solid #1f242c; color: #d1d5da; }
+
+        .btn-buy {
+            width: 100%; padding: 15px; border: none; border-radius: 12px;
+            font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s;
+        }
+        .btn-buy:active { transform: scale(0.95); }
+
+        /* QR OVERLAY */
+        #qrOverlay {
+            display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center;
+        }
+        .qr-content { background: white; color: black; padding: 25px; border-radius: 25px; text-align: center; width: 320px; }
+        .qr-img { width: 100%; border-radius: 15px; margin-bottom: 15px; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <div class="main-header">
+        <h1 class="main-logo">N.Q.K.D MOD</h1>
+        <p style="color: #8b949e; letter-spacing: 2px; margin-top: 10px;">HỆ THỐNG AIMLOCK VIP 2026</p>
+    </div>
+
+    <div class="platform-selection">
+        <div class="p-card" onclick="showPlatform('iosView')">
+            <div class="p-icon">🍎</div>
+            <div class="p-name" style="color: var(--ios-theme);">IOS</div>
+        </div>
+        <div class="p-card" onclick="showPlatform('adrView')">
+            <div class="p-icon">🤖</div>
+            <div class="p-name" style="color: var(--adr-theme);">ANDROID</div>
+        </div>
+    </div>
+
+    <div id="iosView" class="modal-view">
+        <button class="btn-back" onclick="hidePlatform('iosView')">QUAY LẠI</button>
+        <h2 class="price-title" style="color: var(--v2-color);">N.Q.K.D MOD</h2>
+        <p class="price-sub">bảng giá ios new 2026</p>
+        
+        <div class="grid-container">
+            <div class="item-card" style="border-color: var(--v2-color);">
+                <div class="tag">HOT</div>
+                <div class="item-name v2-text" style="color: var(--v2-color);">AIMLOCK V2</div>
+                <div class="item-price">200K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>⚡ Khóa tâm 85%</li><li>⚡ Antiban Cơ Bản</li><li>⚡ Hỗ trợ iOS 15 - 26</li><li>⚡ Cài qua IMZ và Filza</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v2-color); color: black;" onclick="popQR('V2 iOS', '200K', 'MOD NQKD')">MUA NGAY</button>
+            </div>
+
+            <div class="item-card" style="border-color: var(--v3-color);">
+                <div class="tag">PRO</div>
+                <div class="item-name" style="color: var(--v3-color);">AIMLOCK V3</div>
+                <div class="item-price">300K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>⚡ Khóa tâm 90% (Headshot)</li><li>⚡ Bypass Anticheat V3</li><li>⚡ Mọi thiết bị iOS</li><li>⚡ Bảo hành hết mùa OB</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v3-color); color: black;" onclick="popQR('V3 iOS', '300K', 'MOD NQKD')">MUA NGAY</button>
+            </div>
+
+            <div class="item-card" style="border-color: var(--v4-color);">
+                <div class="tag">MAX</div>
+                <div class="item-name" style="color: var(--v4-color);">AIMLOCK V4</div>
+                <div class="item-price">400K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>⚡ Khóa tâm 95% (Headshot)</li><li>⚡ Bản nâng cấp đặc biệt</li><li>⚡ Antiban Độc Quyền</li><li>⚡ Cài đặt đa thiết bị</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v4-color); color: white;" onclick="popQR('V4 iOS', '400K', 'MOD NQKD')">MUA NGAY</button>
+            </div>
+
+            <div class="item-card" style="border-color: var(--v5-color);">
+                <div class="tag">ULTIMATE</div>
+                <div class="item-name" style="color: var(--v5-color);">AIMLOCK V5</div>
+                <div class="item-price">500K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>⚡ Khóa tâm 100% (Silent Aim)</li><li>⚡ Antiban Siêu Cấp v5</li><li>⚡ Hỗ trợ tất cả dòng ios</li><li>⚡ Bảo hành hết ob</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v5-color); color: white;" onclick="popQR('V5 iOS', '500K', 'MOD NQKD')">MUA NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="adrView" class="modal-view">
+        <button class="btn-back" onclick="hidePlatform('adrView')">QUAY LẠI</button>
+        <h2 class="price-title" style="color: var(--adr-theme);">N.Q.K.D MOD</h2>
+        <p class="price-sub">bảng giá android new 2026</p>
+        
+        <div class="grid-container">
+            <div class="item-card" style="border-color: var(--adr-theme);">
+                <div class="tag">HOT</div>
+                <div class="item-name" style="color: var(--adr-theme);">DRG+HOLO</div>
+                <div class="item-price">200K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>🤖 Khóa tâm 80%</li><li>🤖 Antiban Cơ Bản</li><li>🤖 Android 11 - 16</li><li>🤖 Cài qua Zachiver</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--adr-theme); color: black;" onclick="popQR('V2 Android', '200K', 'ANDROID NQKD')">MUA NGAY</button>
+            </div>
+
+            <div class="item-card" style="border-color: var(--v3-color);">
+                <div class="tag">PRO</div>
+                <div class="item-name" style="color: var(--v3-color);">DRG+HOLO (VIP)</div>
+                <div class="item-price">300K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>🤖 Khóa tâm 85% (Headshot)</li><li>🤖 Bypass Anticheat V3</li><li>🤖 Mọi dòng Android</li><li>🤖 Cài qua Zachiver</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v3-color); color: black;" onclick="popQR('V3 Android', '300K', 'ANDROID NQKD')">MUA NGAY</button>
+            </div>
+
+            <div class="item-card" style="border-color: var(--v4-color);">
+                <div class="tag">MAX</div>
+                <div class="item-name" style="color: var(--v4-color);">ĐỊNH VỊ+ANTENNA</div>
+                <div class="item-price">400K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>🤖 Khóa tâm 90% + Định vị</li><li>🤖 Bản nâng cấp đặc biệt</li><li>🤖 Antiban Độc Quyền</li><li>🤖 Cài qua Zachiver</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v4-color); color: white;" onclick="popQR('V4 Android', '400K', 'ANDROID NQKD')">MUA NGAY</button>
+            </div>
+
+            <div class="item-card" style="border-color: var(--v5-color);">
+                <div class="tag">ULTIMATE</div>
+                <div class="item-name" style="color: var(--v5-color);">DRG 100%+ANTENNA</div>
+                <div class="item-price">500K <span>/ 1 OB</span></div>
+                <ul class="item-list">
+                    <li>🤖 Khóa tâm 100% (Super Aim)</li><li>🤖 Antiban Siêu Cấp v5</li><li>🤖 Android mới nhất</li><li>🤖 Cài qua Zachiver</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--v5-color); color: white;" onclick="popQR('V5 Android', '500K', 'ANDROID NQKD')">MUA NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrOverlay">
+        <div class="qr-content">
+            <img id="qrImg" src="" class="qr-img">
+            <div style="font-size: 14px; line-height: 1.6; margin-bottom: 15px;">
+                <strong>NGUYEN QUOC KHANH DUY</strong><br>
+                STK: 888825933666<br>
+                VietinBank - CN VINH - PGD DUC LOC
+            </div>
+            <p id="qrDesc" style="font-size: 13px; color: #444; margin: 10px 0;"></p>
+            <a href="https://zalo.me/0328481909" target="_blank" style="color: #0068ff; text-decoration: none; font-weight: bold; display: block; margin-bottom: 20px;">Zalo Admin: 0328481909</a>
+            <button onclick="document.getElementById('qrOverlay').style.display='none'" style="width: 100%; padding: 12px; background: #ff0055; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold;">ĐÓNG</button>
+        </div>
+    </div>
+
+    <script>
+        function showPlatform(id) { document.getElementById(id).style.display = 'block'; }
+        function hidePlatform(id) { document.getElementById(id).style.display = 'none'; }
+        function popQR(v, p, info) {
+            document.getElementById('qrOverlay').style.display = 'flex';
+            document.getElementById('qrImg').src = "https://img.vietqr.io/image/vietinbank-888825933666-compact2.png?amount=0&addInfo=THANH%20TOAN%20" + encodeURIComponent(info) + "&accountName=NGUYEN%20QUOC%20KHANH%20DUY";
+            document.getElementById('qrDesc').innerHTML = "Mua gói: <b>" + v + "</b> giá <b>" + p + "</b>.<br>Vui lòng chụp bill gửi Zalo Admin!";
+        }
+    </script>
+</body>
+</html>
